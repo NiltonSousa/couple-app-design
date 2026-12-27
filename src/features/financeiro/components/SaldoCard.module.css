@@ -24,6 +24,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-md);
   border-bottom: 1px solid var(--color-border);
   font-family: var(--font-family);
@@ -48,10 +50,40 @@
 
 .itemRight {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
   align-items: center;
   gap: var(--spacing-sm);
 }
 
+.itemRight button {
+  white-space: nowrap;
+}
+
 .itemValue {
   font-weight: 600;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--fontsize-h3);
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.detailsSummary {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-family);
+  font-size: var(--fontsize-h3);
+  font-weight: 600;
+  color: var(--color-fg);
+  cursor: pointer;
 }

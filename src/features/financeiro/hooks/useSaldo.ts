@@ -4,8 +4,8 @@ import { loadSummary } from '../data/gastosRepository';
 import type { Summary } from '../lib/types';
 
 /**
- * 'empty' is distinct from 'ready': the API answered fine and nothing pending
- * composes the balance yet (contas quitadas), which is a normal state rather
+ * 'empty' is distinct from 'ready': the API answered fine and nothing is
+ * pending (contas quitadas), which is a normal state rather
  * than a failure.
  */
 type Status = 'loading' | 'error' | 'empty' | 'ready';
@@ -61,7 +61,7 @@ export function useSaldo(): UseSaldoResult {
       const data = await loadSummary(controller.signal);
       if (!mountedRef.current || controller.signal.aborted) return;
       setSummary(data);
-      setStatus(data.balanceItems.length === 0 ? 'empty' : 'ready');
+      setStatus(data.pendingCount === 0 ? 'empty' : 'ready');
     } catch (cause) {
       if (!mountedRef.current || controller.signal.aborted) return;
       // A 401 already told the auth provider to drop the session; RequireAuth

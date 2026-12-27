@@ -48,7 +48,7 @@ export function PainelPage() {
   }
 
   const saldo = summary.balance;
-  const totalDoMes = summary.grandTotal;
+  const totalDoMes = summary.monthTotal;
   const totalPendentes = summary.pendingCount;
   const ultimosLancamentos = [...gastos]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -109,7 +109,7 @@ export function PainelPage() {
         </Card>
 
         <Card>
-          <h2 className={styles.cardTitle}>Por categoria</h2>
+          <h2 className={styles.cardTitle}>Por categoria (todos os meses)</h2>
           {porCategoria.length === 0 ? (
             <EmptyState>Nenhum gasto lançado ainda.</EmptyState>
           ) : (

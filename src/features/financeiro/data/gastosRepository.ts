@@ -32,7 +32,10 @@ export async function loadGastos(filter?: ExpensesFilter, signal?: AbortSignal):
  * client — see the note on `Summary` in `../lib/types`.
  */
 export async function loadSummary(signal?: AbortSignal): Promise<Summary> {
-  return apiRequest<Summary>('/api/v1/summary', { signal });
+  // The user's own month: the server runs in UTC, where it turns earlier.
+  const hoje = new Date();
+  const month = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+  return apiRequest<Summary>('/api/v1/summary', { query: { month }, signal });
 }
 
 export async function addGasto(novo: NewExpense): Promise<Expense> {
