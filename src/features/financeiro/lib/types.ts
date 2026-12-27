@@ -66,8 +66,8 @@ export interface Balance {
 }
 
 /**
- * One pending expense's contribution to the balance (`balanceItemDTO`).
- * `half` says whether `amount` is half of the expense total (a 50/50 split)
+ * One pending expense and what is still owed on it (`balanceItemDTO`).
+ * `half` says whether `amount` comes from half of the expense (a 50/50 split)
  * rather than the whole of it; the "(metade)" wording is presentation and is
  * built by `formatBalanceItemLabel`, not carried on the wire.
  */
@@ -91,7 +91,12 @@ export interface CategoryTotal {
 export interface Summary {
   balance: Balance;
   balanceItems: BalanceItem[];
+  /** Outstanding loans marked as not counting toward the balance. */
+  offBalanceItems: BalanceItem[];
   grandTotal: number;
+  /** Total of the month sent in the `month` query param. */
+  monthTotal: number;
+  /** How many rows balanceItems and offBalanceItems hold together. */
   pendingCount: number;
   byCategory: CategoryTotal[] | null;
 }

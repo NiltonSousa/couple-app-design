@@ -52,6 +52,8 @@ export function PartialPayControl({ item, onPagarParcela, onPagarParte }: Partia
     );
   }
 
+  const excede = centsToReais(valorCentavos) > item.amount;
+
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key >= '0' && e.key <= '9') {
       e.preventDefault();
@@ -66,7 +68,7 @@ export function PartialPayControl({ item, onPagarParcela, onPagarParte }: Partia
 
   async function handleConfirm() {
     const valor = centsToReais(valorCentavos);
-    if (!(valor > 0)) return;
+    if (!(valor > 0) || excede) return;
     setSubmitting(true);
     try {
       await onPagarParte(valor);
@@ -86,9 +88,14 @@ export function PartialPayControl({ item, onPagarParcela, onPagarParte }: Partia
         value={valorCentavos === 0 ? '' : formatCurrency(centsToReais(valorCentavos))}
         onChange={() => {}}
         onKeyDown={handleKeyDown}
+        aria-label={`Valor a pagar de ${item.description}`}
+        aria-invalid={excede || undefined}
         autoFocus
       />
-      <Button variant="primary" disabled={submitting || valorCentavos === 0} onClick={handleConfirm}>
+      <span className={styles.hint} role="status">
+        {excede && `Máximo: ${formatCurrency(item.amount)}`}
+      </span>
+      <Button variant="primary" disabled={submitting || valorCentavos === 0 || excede} onClick={handleConfirm}>
         Confirmar
       </Button>
       <Button

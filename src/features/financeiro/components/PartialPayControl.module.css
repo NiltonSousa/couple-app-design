@@ -14,3 +14,13 @@
   color: var(--color-fg);
   background: var(--color-bg);
 }
+
+.hint {
+  font-family: var(--font-family);
+  font-size: var(--fontsize-meta);
+  color: var(--color-danger);
+}
+
+.hint:empty {
+  display: none;
+}

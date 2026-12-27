@@ -54,11 +54,17 @@ e `abaterNoSaldo` só é relevante para empréstimos.
 
 ## Regra de saldo
 
-`src/features/financeiro/lib/saldo.ts` (`computeSaldo`) e
-`src/features/financeiro/lib/saldoItems.ts` (`saldoItems`, usada na
-tela "Detalhe do saldo"). `computeSaldo(gastos, membroA, membroB)` recebe
-os slugs do casal vindos da sessão — o cálculo é escrito em termos de
-"quem pagou" e "o outro", sem nome fixo no código.
+O saldo é calculado só no backend (`GET /api/v1/summary`); o front apenas
+exibe. Entram os lançamentos ainda não quitados:
+
+- **50/50**: metade do valor. "Pagar parte" é o reembolso de quem deve, então
+  abate o valor inteiro pago, até o limite dessa metade.
+- **50/50 parcelado**: metade do que falta das parcelas.
+- **Empréstimo que abate**: o que falta, inteiro.
+- **Empréstimo que não abate**: fora do saldo, mas listado em Pendências.
+- **Individual**: nunca é dívida, por isso sempre aparece como quitado.
+
+"Reabrir" desfaz apenas o pagamento que quitou o lançamento.
 
 ## Rodando localmente
 
@@ -114,5 +120,3 @@ são pequenas.
   `status`, `de`, `ate`, e `loadGastos` já aceita esses parâmetros, mas
   a `HistoricoPage` continua filtrando no client (o volume não
   justifica um round trip por mudança de filtro).
-- **`GET /resumo`**: não usado — `computeSaldo`/`saldoItems` no client
-  já cobrem as telas com os dados de `/gastos`.
